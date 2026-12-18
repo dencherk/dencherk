@@ -1,5 +1,5 @@
 /* ==========================================================================
-   «Ключевой кандидат» — рекрутинговое агентство
+   «Ключевой Кандидат» — рекрутинговое агентство
    Сайт по брендбуку: графит #1A1F24, изумруд #00B894, серебро #C0C6CC,
    тёмно-серый #2F3A44, светло-серый #E6E9EC, мятный #7FE7D2.
    ========================================================================== */
@@ -206,7 +206,6 @@ button { cursor: pointer; }
   color: var(--mint);
   font-size: 0.65rem;
   letter-spacing: 0.13em;
-  backdrop-filter: blur(10px);
 }
 .eyebrow--pill::before { display: none; }
 .eyebrow__dot {
@@ -334,7 +333,6 @@ h3 {
   border-color: rgba(255, 255, 255, 0.17);
   background: rgba(255, 255, 255, 0.04);
   color: var(--white);
-  backdrop-filter: blur(10px);
 }
 .btn--ghost:hover {
   transform: translateY(-2px);
@@ -496,14 +494,23 @@ h3 {
   flex: none;
 }
 .site-header__phone {
-  color: #E3E9EE;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(229, 235, 240, 0.76);
+  font-family: var(--font);
   font-size: 0.86rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   white-space: nowrap;
   transition: color 0.25s ease;
 }
-.site-header__phone:hover { color: var(--mint); }
+.site-header__phone .icon {
+  width: 0.86rem;
+  height: 0.86rem;
+  opacity: 0.8;
+}
+.site-header__phone:hover { color: #FFFFFF; }
 
 .menu-button {
   display: none;
@@ -616,10 +623,19 @@ h3 {
   padding-top: 36px;
 }
 .mobile-menu__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: #FFFFFF;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.mobile-menu__phone .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  opacity: 0.85;
 }
 .mobile-menu__note {
   margin-bottom: 6px;
@@ -1254,8 +1270,6 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 .process__quote {
   position: absolute;
@@ -1771,11 +1785,12 @@ h3 {
 }
 .contact-phone__number {
   display: block;
-  color: #FFFFFF;
-  font-size: clamp(1.1rem, 1.55vw, 1.36rem);
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+  color: #F1F5F8;
+  font-family: var(--font);
+  font-size: 0.83rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
   white-space: nowrap;
 }
 .contact-channels {
@@ -2086,14 +2101,23 @@ h3 {
 .site-footer__nav a:hover { color: var(--mint); }
 .site-footer__contacts { display: flex; flex-direction: column; align-items: flex-start; }
 .site-footer__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   margin-bottom: 14px;
-  color: #FFFFFF;
-  font-size: 1.2rem;
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -0.025em;
+  color: #B0BBC5;
+  font-family: var(--font);
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: normal;
   white-space: nowrap;
   transition: color 0.25s ease;
+}
+.site-footer__phone .icon {
+  width: 0.85rem;
+  height: 0.85rem;
+  opacity: 0.85;
 }
 .site-footer__phone:hover { color: var(--mint); }
 .site-footer__channels {
@@ -2327,7 +2351,7 @@ h3 {
   .site-header__cta { display: none; }
   .menu-button { display: inline-flex; }
   .site-header__phone {
-    display: inline-block;
+    display: inline-flex;
     font-size: 0.8rem;
   }
 }
@@ -2521,7 +2545,6 @@ h3 {
   .section-heading { margin-bottom: 34px; }
   .process__quote { right: 18px; bottom: 18px; left: 18px; }
   .process__chip { top: 14px; left: 14px; }
-  .contact-phone__number { font-size: 1.06rem; }
   .checkbox__text { font-size: 0.69rem; }
   .site-header__actions .btn--sm { padding-inline: 14px; }
   .not-found__actions { flex-direction: column; align-items: stretch; }
@@ -2608,7 +2631,6 @@ h3 {
   opacity: 0;
   pointer-events: none;
   transition: transform 0.6s var(--ease), opacity 0.45s ease;
-  will-change: transform;
 }
 .passport-slide[data-pos="0"] { transform: rotate(-2.2deg); opacity: 1; pointer-events: auto; }
 .passport-slide[data-pos="1"] { transform: translate(15px, 16px) rotate(3.4deg) scale(0.965); opacity: 1; }
@@ -3365,4 +3387,757 @@ body { caret-color: transparent; }
   cursor: wait;
   transform: none;
   box-shadow: none;
+}
+
+/* ==========================================================================
+   Liquid glass — обновление материала поверхностей
+   ========================================================================== */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-bg-strong: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-border-strong: rgba(255, 255, 255, 0.3);
+  --glass-highlight: rgba(255, 255, 255, 0.24);
+  --glass-shadow: 0 26px 70px rgba(0, 0, 0, 0.3);
+  --glass-light-bg: rgba(255, 255, 255, 0.55);
+  --glass-light-border: rgba(255, 255, 255, 0.82);
+  --glass-light-shadow: 0 24px 60px rgba(22, 34, 44, 0.09);
+  --glass-blur: blur(22px) saturate(160%);
+}
+
+@keyframes liquid-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-3%, 4%, 0) scale(1.08); }
+}
+
+@keyframes liquid-drift-alt {
+  0% { transform: translate3d(0, 0, 0) scale(1.02); }
+  100% { transform: translate3d(4%, -3%, 0) scale(0.96); }
+}
+
+/* Шапка */
+.site-header {
+  border-bottom-color: transparent;
+  background: linear-gradient(180deg, rgba(9, 13, 17, 0.68), rgba(9, 13, 17, 0.44));
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.site-header.is-scrolled {
+  border-bottom-color: rgba(255, 255, 255, 0.13);
+  background: linear-gradient(180deg, rgba(8, 12, 16, 0.8), rgba(8, 12, 16, 0.62));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 40px rgba(0, 0, 0, 0.26);
+}
+
+/* Hero */
+.hero__bg {
+  background:
+    radial-gradient(ellipse 42% 46% at 14% 84%, rgba(0, 184, 148, 0.16), transparent 72%),
+    radial-gradient(ellipse 36% 42% at 82% 12%, rgba(127, 231, 210, 0.1), transparent 72%);
+}
+.hero__glow {
+  animation: liquid-drift 18s ease-in-out infinite alternate;
+}
+.hero-photo {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 42px 100px rgba(0, 0, 0, 0.56);
+}
+.hero-photo__shade {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.17) 0%, transparent 27%),
+    linear-gradient(180deg, rgba(7, 11, 15, 0) 38%, rgba(7, 11, 15, 0.55) 86%, rgba(7, 11, 15, 0.75) 100%),
+    linear-gradient(90deg, rgba(7, 11, 15, 0.36) 0%, transparent 46%);
+}
+.float-card {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(10, 16, 21, 0.62));
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 20px 50px rgba(0, 0, 0, 0.38);
+}
+
+/* Ценности */
+.ticker {
+  border-top-color: rgba(255, 255, 255, 0.13);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* Почему мы */
+.why {
+  background:
+    radial-gradient(ellipse 45% 38% at 100% 0%, rgba(0, 184, 148, 0.12), transparent 70%),
+    radial-gradient(ellipse 38% 45% at 0% 100%, rgba(127, 231, 210, 0.16), transparent 72%),
+    linear-gradient(180deg, #EEF1F3 0%, #E6E9EC 58%, #DEE3E7 100%);
+}
+.why-card {
+  border-color: var(--glass-light-border);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.43) 47%, rgba(255, 255, 255, 0.62));
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), var(--glass-light-shadow);
+}
+.why-card:hover {
+  border-color: rgba(0, 184, 148, 0.32);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.58) 47%, rgba(255, 255, 255, 0.74));
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 26px 60px rgba(23, 34, 44, 0.12);
+}
+.why-card--feature {
+  border-color: rgba(255, 255, 255, 0.17);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.17) 0%, transparent 30%, transparent 72%, rgba(127, 231, 210, 0.07) 100%),
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.28), transparent 40%),
+    linear-gradient(145deg, rgba(28, 37, 45, 0.88) 0%, rgba(17, 24, 30, 0.78) 62%, rgba(13, 19, 24, 0.84) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 32px 74px rgba(11, 17, 22, 0.42);
+}
+.why-card--feature:hover {
+  border-color: rgba(127, 231, 210, 0.32);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.19) 0%, transparent 30%, transparent 72%, rgba(127, 231, 210, 0.09) 100%),
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.34), transparent 42%),
+    linear-gradient(145deg, rgba(30, 40, 48, 0.92) 0%, rgba(17, 24, 30, 0.82) 62%, rgba(13, 19, 24, 0.88) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 38px 84px rgba(11, 17, 22, 0.5);
+}
+
+/* Услуги */
+.services {
+  background:
+    radial-gradient(ellipse 44% 38% at 88% 6%, rgba(0, 184, 148, 0.14), transparent 70%),
+    radial-gradient(ellipse 38% 44% at 6% 82%, rgba(127, 231, 210, 0.1), transparent 72%),
+    var(--graphite-950);
+}
+.service-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 48%, transparent 74%, rgba(255, 255, 255, 0.05) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.025) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 22px 60px rgba(0, 0, 0, 0.22);
+}
+.service-card:hover {
+  border-color: rgba(127, 231, 210, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 30px 70px rgba(0, 0, 0, 0.32);
+}
+.service-card--featured {
+  border-color: rgba(0, 184, 148, 0.44);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.19) 0%, transparent 30%, transparent 70%, rgba(127, 231, 210, 0.08) 100%),
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.26), transparent 38%),
+    linear-gradient(160deg, rgba(24, 35, 43, 0.88) 0%, rgba(15, 23, 29, 0.78) 68%, rgba(12, 18, 23, 0.84) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.21), 0 30px 80px rgba(0, 0, 0, 0.34);
+}
+.service-card--featured:hover {
+  border-color: rgba(127, 231, 210, 0.58);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 38px 90px rgba(0, 0, 0, 0.4);
+}
+.services__note {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Процесс */
+.process {
+  background:
+    radial-gradient(ellipse 38% 46% at 0% 42%, rgba(0, 184, 148, 0.09), transparent 70%),
+    radial-gradient(ellipse 36% 44% at 100% 92%, rgba(127, 231, 210, 0.07), transparent 72%),
+    linear-gradient(180deg, #0B1015 0%, #10171D 46%, #0B1015 100%);
+}
+.process__media {
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 32px 80px rgba(0, 0, 0, 0.38);
+}
+.process__media::after {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 28%),
+    linear-gradient(180deg, rgba(7, 11, 15, 0.05) 28%, rgba(7, 11, 15, 0.86) 100%);
+}
+.process__chip {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(9, 14, 18, 0.52));
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.process__quote {
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(8, 13, 18, 0.48) 55%, rgba(8, 13, 18, 0.64));
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+.step__num {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: 0 0 0 5px #0F161C, inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Кадровый паспорт */
+.passport-slider::before {
+  content: "";
+  position: absolute;
+  inset: -14px 0 -10px;
+  z-index: -1;
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  border-radius: 36px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.64), rgba(255, 255, 255, 0.24) 48%, rgba(255, 255, 255, 0.4));
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 28px 70px rgba(18, 30, 42, 0.1);
+  pointer-events: none;
+}
+.passport-slider__btn {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.52));
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 8px 22px rgba(18, 30, 42, 0.12);
+}
+
+/* Психологическая оценка */
+.psych {
+  background:
+    radial-gradient(ellipse 48% 52% at 88% 18%, rgba(0, 184, 148, 0.12), transparent 70%),
+    radial-gradient(ellipse 38% 46% at 4% 88%, rgba(127, 231, 210, 0.08), transparent 72%),
+    #0B1015;
+}
+.psych__glow {
+  animation: liquid-drift-alt 16s ease-in-out infinite alternate;
+}
+.psych__panel {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 30%, transparent 72%, rgba(127, 231, 210, 0.05) 100%),
+    linear-gradient(140deg, rgba(21, 30, 37, 0.86) 0%, rgba(15, 23, 29, 0.78) 58%, rgba(11, 18, 24, 0.84) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 42px 100px rgba(0, 0, 0, 0.4);
+}
+.psych-card {
+  border-color: rgba(255, 255, 255, 0.18);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 32%, transparent 70%, rgba(127, 231, 210, 0.06) 100%),
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.2), transparent 42%),
+    linear-gradient(160deg, rgba(26, 37, 46, 0.84) 0%, rgba(17, 26, 33, 0.76) 70%, rgba(13, 21, 27, 0.8) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 30px 80px rgba(0, 0, 0, 0.38);
+}
+.psych-card__note {
+  border-color: rgba(127, 231, 210, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(0, 184, 148, 0.07));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Отзывы */
+.reviews {
+  background:
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(0, 184, 148, 0.1), transparent 70%),
+    radial-gradient(ellipse 38% 46% at 6% 80%, rgba(127, 231, 210, 0.14), transparent 72%),
+    linear-gradient(180deg, #F0F3F5 0%, #E7EBEE 100%);
+}
+.review-card {
+  border-color: var(--glass-light-border);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.45) 48%, rgba(255, 255, 255, 0.64));
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), var(--glass-light-shadow);
+}
+.review-card:hover {
+  border-color: rgba(0, 184, 148, 0.28);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 26px 60px rgba(22, 34, 44, 0.13);
+}
+
+/* FAQ */
+.faq {
+  background:
+    radial-gradient(ellipse 55% 48% at 100% 24%, rgba(0, 184, 148, 0.09), transparent 66%),
+    radial-gradient(ellipse 38% 44% at 2% 88%, rgba(127, 231, 210, 0.06), transparent 72%),
+    #0B1015;
+}
+.faq-item {
+  border-color: rgba(255, 255, 255, 0.13);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025) 48%, rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.faq-item:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.faq-item[open] {
+  border-color: rgba(127, 231, 210, 0.34);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Контакты и форма */
+.contact {
+  background:
+    radial-gradient(ellipse 42% 48% at 6% 88%, rgba(0, 184, 148, 0.08), transparent 72%),
+    var(--graphite-950);
+}
+.contact__panel {
+  border-color: rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 26%, transparent 72%, rgba(127, 231, 210, 0.05) 100%),
+    linear-gradient(140deg, rgba(21, 28, 35, 0.84) 0%, rgba(15, 22, 28, 0.76) 55%, rgba(11, 17, 22, 0.84) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 42px 100px rgba(0, 0, 0, 0.44);
+}
+.contact__glow {
+  animation: liquid-drift 20s ease-in-out infinite alternate;
+}
+.contact-phone {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.contact-phone:hover {
+  border-color: rgba(127, 231, 210, 0.4);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(0, 184, 148, 0.08));
+}
+.channel {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.channel:hover {
+  border-color: rgba(127, 231, 210, 0.34);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(0, 184, 148, 0.08));
+}
+.form-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(6, 10, 14, 0.5) 55%, rgba(6, 10, 14, 0.64));
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+.field input,
+.field textarea {
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Кнопки и мобильное меню */
+.btn--primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 14px 36px rgba(0, 184, 148, 0.24);
+}
+.btn--primary:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 18px 44px rgba(0, 184, 148, 0.36);
+}
+.btn--ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.site-footer {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(ellipse 42% 70% at 82% 0%, rgba(0, 184, 148, 0.07), transparent 70%),
+    #080C10;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.mobile-menu {
+  background:
+    radial-gradient(ellipse 60% 34% at 100% 0%, rgba(0, 184, 148, 0.18), transparent 70%),
+    rgba(11, 16, 21, 0.84);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+  }
+  .mobile-menu {
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .service-card,
+  .why-card,
+  .review-card,
+  .psych-card,
+  .psych__panel,
+  .form-card,
+  .contact__panel {
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+  }
+  .passport-slider::before {
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+  }
+  .process__quote {
+    padding: 14px;
+    border-radius: 18px;
+  }
+}
+
+/* ==========================================================================
+   Оптимизация liquid glass
+   ========================================================================== */
+
+/* Оставляем blur только на элементах, за которыми есть что размывать */
+.site-header {
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+.mobile-menu {
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+.float-card {
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+.form-card {
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+.psych__panel {
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+.passport-slider__btn {
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* Остальные поверхности: плотный градиент без размытия */
+.eyebrow--pill,
+.btn--ghost,
+.ticker,
+.why-card,
+.why-card--feature,
+.service-card,
+.service-card--featured,
+.services__note,
+.process__chip,
+.process__quote,
+.step__num,
+.psych-card,
+.review-card,
+.faq-item,
+.contact__panel,
+.contact-phone,
+.channel {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.passport-slider::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.eyebrow--pill {
+  background: rgba(0, 184, 148, 0.14);
+}
+.btn--ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+}
+.btn--ghost:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.09));
+}
+.ticker {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+}
+.why-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.5) 47%, rgba(255, 255, 255, 0.68));
+}
+.why-card:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.64) 47%, rgba(255, 255, 255, 0.8));
+}
+.why-card--feature {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, transparent 30%, transparent 72%, rgba(127, 231, 210, 0.08) 100%),
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.3), transparent 40%),
+    linear-gradient(145deg, rgba(28, 37, 45, 0.94) 0%, rgba(17, 24, 30, 0.84) 62%, rgba(13, 19, 24, 0.9) 100%);
+}
+.why-card--feature:hover {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 30%, transparent 72%, rgba(127, 231, 210, 0.1) 100%),
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.36), transparent 42%),
+    linear-gradient(145deg, rgba(30, 40, 48, 0.97) 0%, rgba(17, 24, 30, 0.88) 62%, rgba(13, 19, 24, 0.94) 100%);
+}
+.service-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 48%, transparent 74%, rgba(255, 255, 255, 0.05) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.125) 0%, rgba(255, 255, 255, 0.085) 100%);
+}
+.service-card--featured {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.19) 0%, transparent 30%, transparent 70%, rgba(127, 231, 210, 0.08) 100%),
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.26), transparent 38%),
+    linear-gradient(160deg, rgba(24, 35, 43, 0.94) 0%, rgba(15, 23, 29, 0.84) 68%, rgba(12, 18, 23, 0.9) 100%);
+}
+.services__note {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.08));
+}
+.process__chip {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.19), rgba(9, 14, 18, 0.58));
+}
+.process__quote {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(8, 13, 18, 0.54) 55%, rgba(8, 13, 18, 0.7));
+}
+.step__num {
+  background: rgba(255, 255, 255, 0.12);
+}
+.psych-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 32%, transparent 70%, rgba(127, 231, 210, 0.06) 100%),
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.2), transparent 42%),
+    linear-gradient(160deg, rgba(26, 37, 46, 0.9) 0%, rgba(17, 26, 33, 0.82) 70%, rgba(13, 21, 27, 0.86) 100%);
+}
+.review-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5));
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), var(--glass-light-shadow);
+}
+.faq-item {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.faq-item[open] {
+  border-color: rgba(127, 231, 210, 0.34);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+}
+.contact__panel {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 26%, transparent 72%, rgba(127, 231, 210, 0.05) 100%),
+    linear-gradient(140deg, rgba(21, 28, 35, 0.9) 0%, rgba(15, 22, 28, 0.82) 55%, rgba(11, 17, 22, 0.9) 100%);
+}
+.contact-phone {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.09));
+}
+.channel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.08));
+}
+.passport-slider::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.32) 48%, rgba(255, 255, 255, 0.48));
+}
+
+/* Световые пятна за отзывами и FAQ */
+.reviews {
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(180deg, #F0F3F5 0%, #E7EBEE 100%);
+}
+.reviews::before,
+.reviews::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 40%;
+  aspect-ratio: 1.25;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 184, 148, 0.16), transparent 70%);
+  pointer-events: none;
+}
+.reviews::before {
+  left: -8%;
+  bottom: 4%;
+}
+.reviews::after {
+  right: -6%;
+  top: 16%;
+  background: radial-gradient(ellipse at center, rgba(127, 231, 210, 0.22), transparent 70%);
+}
+.reviews > .container {
+  position: relative;
+  z-index: 1;
+}
+.faq {
+  position: relative;
+  overflow: clip;
+  background: #0B1015;
+}
+.faq::before,
+.faq::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.faq::before {
+  right: 2%;
+  top: 18%;
+  width: 38%;
+  aspect-ratio: 1.2;
+  background: radial-gradient(ellipse at center, rgba(0, 184, 148, 0.12), transparent 70%);
+}
+.faq::after {
+  left: -6%;
+  bottom: 2%;
+  width: 30%;
+  aspect-ratio: 1.2;
+  background: radial-gradient(ellipse at center, rgba(0, 184, 148, 0.07), transparent 70%);
+}
+.faq > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Живой блик */
+[data-glow]:not(.passport-card) {
+  position: relative;
+}
+[data-glow]:not(.passport-card)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), rgba(127, 231, 210, 0.16), transparent 70%);
+}
+[data-glow].is-glowing:not(.passport-card)::after {
+  opacity: 1;
+}
+.section--light [data-glow]:not(.passport-card)::after {
+  background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), rgba(0, 184, 148, 0.14), transparent 70%);
+}
+.passport-card[data-glow] {
+  position: relative;
+}
+.passport-card[data-glow]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), rgba(127, 231, 210, 0.16), transparent 70%);
+}
+.section--light .passport-card[data-glow]::before {
+  background: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), rgba(0, 184, 148, 0.14), transparent 70%);
+}
+.passport-card[data-glow].is-glowing::before {
+  opacity: 1;
+}
+
+/* Пауза анимаций вне экрана */
+.is-offscreen .hero__glow,
+.is-offscreen .psych__glow,
+.is-offscreen .contact__glow {
+  animation-play-state: paused;
+}
+.is-offscreen .marquee__track {
+  animation-play-state: paused;
+}
+.hero__glow,
+.psych__glow,
+.contact__glow {
+  will-change: transform;
+}
+
+/* Мобильные: blur только у шапки, меню и формы, радиус не больше 14px */
+@media (max-width: 720px) {
+  .site-header {
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+  }
+  .mobile-menu {
+    -webkit-backdrop-filter: blur(14px) saturate(145%);
+    backdrop-filter: blur(14px) saturate(145%);
+  }
+  .form-card {
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+  }
+  .float-card,
+  .psych__panel,
+  .passport-slider__btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .psych__glow,
+  .contact__glow {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__glow,
+  .psych__glow,
+  .contact__glow {
+    animation: none;
+    will-change: auto;
+  }
+}
+
+/* Fallback для браузеров без backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header,
+  .site-header.is-scrolled,
+  .mobile-menu,
+  .float-card,
+  .form-card,
+  .psych__panel {
+    background: rgba(15, 21, 27, 0.92);
+  }
+  .passport-slider__btn {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .site-header,
+  .site-header.is-scrolled,
+  .mobile-menu,
+  .float-card,
+  .form-card,
+  .psych__panel,
+  .passport-slider__btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Пользователь просит меньше прозрачности */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header,
+  .site-header.is-scrolled,
+  .mobile-menu,
+  .float-card,
+  .form-card,
+  .psych__panel {
+    background: rgba(15, 21, 27, 0.92);
+  }
+  .passport-slider__btn {
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .site-header,
+  .site-header.is-scrolled,
+  .mobile-menu,
+  .float-card,
+  .form-card,
+  .psych__panel,
+  .passport-slider__btn {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

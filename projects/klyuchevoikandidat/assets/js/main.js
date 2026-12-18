@@ -1,5 +1,5 @@
 /* ==========================================================================
-   «Ключевой кандидат» — интерактив лендинга
+   «Ключевой Кандидат» — интерактив лендинга
    ========================================================================== */
 (function () {
   'use strict';
@@ -49,6 +49,25 @@
     Array.prototype.forEach.call(revealed, function (el) {
       observer.observe(el);
     });
+  }
+
+  /* ---------- Пауза анимаций пятен и бегущей строки вне экрана ---------- */
+  if ('IntersectionObserver' in window) {
+    var animationSections = doc.querySelectorAll('.hero, .psych, .contact, .ticker');
+    if (animationSections.length) {
+      var animationObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+        });
+      }, {
+        rootMargin: '0px',
+        threshold: 0
+      });
+      Array.prototype.forEach.call(animationSections, function (section) {
+        section.classList.add('is-offscreen');
+        animationObserver.observe(section);
+      });
+    }
   }
 
   /* ---------- Мобильное меню ---------- */
@@ -344,6 +363,15 @@
       cards.forEach(function (c, i) {
         var pos = (i - current + n) % n;
         c.setAttribute('data-pos', pos);
+        var card = c.querySelector('.passport-card');
+        if (card) {
+          if (pos === 0) {
+            card.setAttribute('data-glow', '');
+          } else {
+            card.removeAttribute('data-glow');
+            card.classList.remove('is-glowing');
+          }
+        }
         c.style.zIndex = n - pos;
         if (pos === 0) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
       });
@@ -457,4 +485,84 @@
 
     render();
   })();
+
+  /* ---------- Живой блик, следующий за курсором ---------- */
+  function initGlow() {
+    if (!window.matchMedia || !window.requestAnimationFrame) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (reduceMotion) return;
+
+    var selectors = [
+      '.service-card',
+      '.psych-card',
+      '.why-card',
+      '.review-card',
+      '.form-card',
+      '.passport-card'
+    ];
+    var targets = [];
+
+    selectors.forEach(function (selector) {
+      Array.prototype.forEach.call(doc.querySelectorAll(selector), function (el) {
+        if (targets.indexOf(el) === -1) targets.push(el);
+      });
+    });
+
+    if (!targets.length) return;
+
+    function invalidateRects() {
+      targets.forEach(function (el) {
+        el.__glowRect = null;
+      });
+    }
+
+    window.addEventListener('resize', invalidateRects, { passive: true });
+    window.addEventListener('scroll', invalidateRects, { passive: true });
+
+    targets.forEach(function (el) {
+      /* У паспорта атрибут переносит render() слайдера на новую верхнюю карточку.
+         Слушатели остаются на всех карточках, но события получает только верхняя. */
+      if (!el.classList.contains('passport-card')) el.setAttribute('data-glow', '');
+
+      var raf = 0;
+      var lastX = 0;
+      var lastY = 0;
+
+      function updateGlow() {
+        raf = 0;
+        var rect = el.__glowRect;
+        if (!rect) {
+          rect = el.getBoundingClientRect();
+          el.__glowRect = rect;
+        }
+        el.style.setProperty('--mx', Math.round(lastX - rect.left) + 'px');
+        el.style.setProperty('--my', Math.round(lastY - rect.top) + 'px');
+      }
+
+      el.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'touch') return;
+        el.__glowRect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', Math.round(event.clientX - el.__glowRect.left) + 'px');
+        el.style.setProperty('--my', Math.round(event.clientY - el.__glowRect.top) + 'px');
+        el.classList.add('is-glowing');
+      }, { passive: true });
+
+      el.addEventListener('pointermove', function (event) {
+        if (event.pointerType === 'touch') return;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        if (!el.__glowRect) el.__glowRect = el.getBoundingClientRect();
+        if (!raf) raf = window.requestAnimationFrame(updateGlow);
+      }, { passive: true });
+
+      el.addEventListener('pointerleave', function () {
+        el.classList.remove('is-glowing');
+        if (raf) {
+          window.cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      }, { passive: true });
+    });
+  }
+  initGlow();
 })();
