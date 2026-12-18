@@ -427,10 +427,8 @@ h3 {
   width: 52px;
   height: 52px;
   flex: none;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  object-fit: cover;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.32));
 }
 .brand__text {
   display: flex;
@@ -1025,7 +1023,7 @@ h3 {
 }
 .services__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   align-items: stretch;
 }
@@ -1404,7 +1402,7 @@ h3 {
   position: relative;
   z-index: 1;
   width: min(100%, 470px);
-  padding: 26px;
+  padding: 22px;
   border: 1px solid rgba(26, 31, 36, 0.08);
   border-radius: 28px;
   background: #FBFCFD;
@@ -1416,7 +1414,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 .passport-card__brand {
   display: flex;
@@ -1424,16 +1422,15 @@ h3 {
   gap: 10px;
 }
 .passport-card__brand img {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   flex: none;
-  border-radius: 12px;
-  object-fit: cover;
+  object-fit: contain;
 }
 .passport-card__brand strong {
   display: block;
   color: #2B3742;
-  font-size: 0.69rem;
+  font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   line-height: 1.3;
@@ -1443,7 +1440,7 @@ h3 {
   display: block;
   margin-top: 3px;
   color: #8C98A3;
-  font-size: 0.59rem;
+  font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   line-height: 1.3;
@@ -1451,12 +1448,12 @@ h3 {
 }
 .passport-card__sample {
   flex: none;
-  padding: 6px 9px;
+  padding: 5px 8px;
   border: 1px solid rgba(26, 31, 36, 0.12);
   border-radius: 999px;
   background: #FFFFFF;
   color: #6F7C87;
-  font-size: 0.58rem;
+  font-size: 0.55rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1546,7 +1543,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 15px;
+  padding: 12px 13px;
   border: 1px solid rgba(0, 184, 148, 0.24);
   border-radius: 16px;
   background: linear-gradient(135deg, rgba(0, 184, 148, 0.11), rgba(127, 231, 210, 0.2));
@@ -1554,18 +1551,18 @@ h3 {
 .passport-card__result-icon {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   flex: none;
   border-radius: 50%;
   background: var(--emerald);
   color: #041A16;
 }
-.passport-card__result-icon .icon { width: 1rem; height: 1rem; }
+.passport-card__result-icon .icon { width: 0.9rem; height: 0.9rem; }
 .passport-card__result small {
   display: block;
   color: #066B5B;
-  font-size: 0.58rem;
+  font-size: 0.55rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   line-height: 1.4;
@@ -1575,7 +1572,7 @@ h3 {
   display: block;
   margin-top: 3px;
   color: #12362F;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -2048,17 +2045,13 @@ h3 {
   display: inline-block;
   width: 214px;
   max-width: 100%;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 22px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   transition: transform 0.3s var(--ease);
 }
 .site-footer__logo-link:hover { transform: translateY(-3px); }
 .site-footer__logo {
   width: 100%;
   height: auto;
-  border-radius: 21px;
+  filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.34));
 }
 .site-footer__tagline {
   max-width: 30ch;
@@ -2300,10 +2293,7 @@ h3 {
   width: 84px;
   height: 84px;
   margin-bottom: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 22px;
-  object-fit: cover;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+  object-fit: contain;
 }
 
 /* ---------- Адаптивность ---------- */
@@ -2331,7 +2321,6 @@ h3 {
   .why-card:not(.why-card--feature) { grid-column: auto; }
   .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-card { min-height: 0; }
-  .service-card--featured { grid-column: 1 / -1; }
 }
 @media (max-width: 1099px) {
   .site-nav,
@@ -2384,7 +2373,6 @@ h3 {
   .why-card:not(.why-card--feature) { grid-column: auto; }
   .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-card { min-height: 0; }
-  .service-card--featured { grid-column: 1 / -1; }
   .process__layout,
   .passport__layout,
   .faq__layout,
@@ -2460,7 +2448,7 @@ h3 {
   .passport__visual::before {
     inset: 32px 20px 22px 30px;
   }
-  .passport-card { padding: 21px; }
+  .passport-card { padding: 18px; }
   .faq-item summary { padding: 18px; font-size: 0.94rem; }
   .faq-item__answer { padding: 0 44px 19px 18px; font-size: 0.89rem; }
   .contact__panel {
@@ -2479,7 +2467,7 @@ h3 {
 }
 
 @media (max-width: 640px) {
-  .brand__mark { width: 46px; height: 46px; border-radius: 12px; }
+  .brand__mark { width: 46px; height: 46px; }
   .brand__name { font-size: 0.77rem; }
   .brand__sub { display: none; }
   .brand { gap: 11px; }
@@ -2489,7 +2477,6 @@ h3 {
   .why-card__top { margin-bottom: 2px; }
   .why-card--feature { grid-column: auto; }
   .services__grid { grid-template-columns: minmax(0, 1fr); }
-  .service-card--featured { grid-column: auto; }
   .service-card { min-height: 0; }
   .service-card__footer { align-items: flex-start; }
   .passport-card__rows > div {
@@ -2544,9 +2531,9 @@ h3 {
 @media (max-width: 400px) {
   .container { padding-inline: 16px; }
   .legal h1 { font-size: 1.75rem; }
-  .passport-card { padding: 17px; }
-  .passport-card__brand img { width: 38px; height: 38px; }
-  .passport-card__brand strong { font-size: 0.63rem; }
+  .passport-card { padding: 15px; }
+  .passport-card__brand img { width: 34px; height: 34px; }
+  .passport-card__brand strong { font-size: 0.61rem; }
   .form-card { padding: 18px 13px; }
   .contact__panel { padding: 22px 15px; }
   .hero__visual::before { display: none; }
@@ -2603,7 +2590,7 @@ h3 {
 }
 .passport-stack {
   display: grid;
-  padding: 18px 24px 46px;
+  padding: 14px 22px 36px;
   touch-action: pan-y;
   cursor: grab;
   -webkit-user-select: none;
@@ -2695,7 +2682,7 @@ h3 {
 }
 .passport-slider__dot[aria-current="true"]::after { width: 22px; background: var(--emerald); }
 .passport-slider__hint {
-  margin-top: 12px;
+  margin-top: 8px;
   color: var(--ink-muted);
   font-size: 0.78rem;
   font-weight: 500;
@@ -2708,7 +2695,7 @@ h3 {
   .passport-slider__dots { pointer-events: none; }
 }
 @media (max-width: 640px) {
-  .passport-stack { padding: 14px 16px 40px; }
+  .passport-stack { padding: 12px 14px 32px; }
   .passport-slide[data-pos="1"] { transform: translate(9px, 14px) rotate(3deg) scale(0.965); }
   .passport-slide[data-pos="2"] { transform: translate(-8px, 26px) rotate(-5deg) scale(0.93); }
 }
@@ -2728,4 +2715,654 @@ body { caret-color: transparent; }
 .passport-card__result--warn {
   border-color: rgba(47, 58, 68, 0.16);
   background: rgba(47, 58, 68, 0.07);
+}
+
+/* ==========================================================================
+   Услуги: наполнение карточек, сроки и состав
+   ========================================================================== */
+.service-card__term {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(127, 231, 210, 0.16);
+  border-radius: 12px;
+  background: rgba(0, 184, 148, 0.07);
+  color: #D6E1E9;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.service-card__term .icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 1px;
+  color: var(--mint);
+}
+.service-card__term strong { color: #FFFFFF; font-weight: 800; }
+.service-card > .service-card__audience {
+  margin-bottom: 16px;
+  color: #8F9BA6;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+.service-card > .service-card__list-title {
+  margin-bottom: 10px;
+  color: #7F8B96;
+  font-size: 0.61rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Кадровый паспорт: внутренние блоки документа
+   ========================================================================== */
+.passport__note {
+  max-width: 42ch;
+  margin-top: 14px;
+  color: #6C7985;
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+.passport-card__doctype {
+  margin-top: 2px;
+  color: var(--ink);
+  font-size: clamp(0.94rem, 1vw, 1rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.passport-card__docsub {
+  margin-top: 4px;
+  color: #7D8995;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.passport-card__meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 14px;
+  padding: 11px;
+  border: 1px solid rgba(26, 31, 36, 0.08);
+  border-radius: 16px;
+  background: rgba(0, 184, 148, 0.045);
+}
+.passport-card__meta > div:first-child { grid-column: 1 / -1; }
+.passport-card__meta dt {
+  margin-bottom: 3px;
+  color: #8C98A3;
+  font-size: 0.53rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.passport-card__meta dd {
+  color: #2B3640;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.passport-card__block { margin-bottom: 10px; }
+.passport-card__block:last-child { margin-bottom: 0; }
+.passport-card__block-title {
+  margin-bottom: 5px;
+  color: #8C98A3;
+  font-size: 0.55rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.passport-card__block > p:not(.passport-card__block-title) {
+  color: #43505B;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+.passport-card__block > p.passport-card__muted {
+  margin-top: 6px;
+  color: #8C98A3;
+  font-size: 0.65rem;
+  line-height: 1.5;
+}
+.passport-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+.passport-metrics--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.passport-metrics > div {
+  padding: 8px 4px;
+  border: 1px solid rgba(26, 31, 36, 0.08);
+  border-radius: 12px;
+  background: #FFFFFF;
+  text-align: center;
+}
+.passport-metrics strong {
+  display: block;
+  color: #12362F;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.passport-metrics span {
+  display: block;
+  margin-top: 2px;
+  color: #7D8995;
+  font-size: 0.52rem;
+  line-height: 1.3;
+}
+.passport-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.passport-skills li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: center;
+}
+.passport-skills__name {
+  color: #37434E;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.passport-skills__val {
+  color: #0A6B5A;
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+.passport-skills__bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #E8EDF0;
+}
+.passport-skills__bar > span {
+  display: block;
+  width: var(--level, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--emerald), var(--mint));
+}
+.passport-exp { margin-bottom: 10px; }
+.passport-exp__item {
+  padding: 8px 0;
+  border-bottom: 1px dashed rgba(26, 31, 36, 0.13);
+}
+.passport-exp__item:first-child { padding-top: 0; }
+.passport-exp__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.passport-exp__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.passport-exp__head strong {
+  color: #2B3742;
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.passport-exp__head span {
+  flex: none;
+  color: #8C98A3;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.passport-exp__role {
+  margin-top: 3px;
+  color: #0A6B5A;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.passport-exp__desc {
+  margin-top: 4px;
+  color: #4A5762;
+  font-size: 0.69rem;
+  line-height: 1.44;
+}
+.passport-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.passport-chips li {
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 184, 148, 0.16);
+  border-radius: 999px;
+  background: rgba(0, 184, 148, 0.07);
+  color: #2B5B52;
+  font-size: 0.58rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.passport-competencies li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dashed rgba(26, 31, 36, 0.13);
+}
+.passport-competencies li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.passport-competencies span {
+  color: #3E4A55;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.passport-competencies strong {
+  flex: none;
+  color: #0A6B5A;
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.passport-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 10px 0;
+}
+.passport-dot-list li {
+  position: relative;
+  margin-bottom: 4px;
+  padding-left: 11px;
+  color: #3F4C57;
+  font-size: 0.66rem;
+  line-height: 1.42;
+}
+.passport-dot-list li:last-child { margin-bottom: 0; }
+.passport-dot-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+.passport-dot-list--muted li { color: #6C7985; }
+.passport-dot-list--muted li::before { background: #9BA6B0; }
+.passport-slide .passport-card__result { margin-top: 12px; }
+
+/* ==========================================================================
+   Психологическая оценка
+   ========================================================================== */
+.psych {
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 48% 52% at 88% 18%, rgba(0, 184, 148, 0.12), transparent 70%),
+    #0B1015;
+}
+.psych__panel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(32px, 5vw, 70px);
+  align-items: center;
+  padding: clamp(28px, 5vw, 64px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(140deg, #151E25 0%, #0F171D 58%, #0B1218 100%);
+  box-shadow: 0 42px 100px rgba(0, 0, 0, 0.35);
+}
+.psych__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(115deg, transparent 20%, #000 100%);
+  mask-image: linear-gradient(115deg, transparent 20%, #000 100%);
+  opacity: 0.5;
+}
+.psych__glow {
+  position: absolute;
+  top: -220px;
+  right: -150px;
+  z-index: -1;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 184, 148, 0.22) 0%, transparent 68%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+.psych__copy h2 { margin-bottom: 18px; }
+.psych__copy .lead { margin-bottom: 26px; }
+.psych .check-list { margin-bottom: 30px; }
+.check-list--dark li { color: #C6D0D8; }
+.psych__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.psych__visual {
+  display: flex;
+  justify-content: center;
+}
+.psych-card {
+  position: relative;
+  width: min(100%, 460px);
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0, 184, 148, 0.18), transparent 40%),
+    linear-gradient(160deg, #1A252E 0%, #111A21 70%, #0D151B 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+.psych-card__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.psych-card__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #00C7A1, var(--emerald));
+  color: #041A16;
+  box-shadow: 0 12px 26px rgba(0, 184, 148, 0.2);
+}
+.psych-card__icon .icon { width: 1.25rem; height: 1.25rem; }
+.psych-card__title { flex: 1 1 150px; min-width: 0; }
+.psych-card__title strong {
+  display: block;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.psych-card__title small {
+  display: block;
+  margin-top: 2px;
+  color: #8D9AA5;
+  font-size: 0.62rem;
+  line-height: 1.35;
+}
+.psych-card__badge {
+  flex: none;
+  padding: 6px 8px;
+  border: 1px solid rgba(127, 231, 210, 0.2);
+  border-radius: 999px;
+  background: rgba(0, 184, 148, 0.1);
+  color: var(--mint);
+  font-size: 0.53rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.psych-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.psych-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 12px;
+  align-items: center;
+}
+.psych-bars__name {
+  color: #D4DDE4;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.psych-bars__val {
+  color: var(--mint);
+  font-size: 0.61rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.psych-bars__bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.psych-bars__bar > span {
+  display: block;
+  width: var(--level, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--emerald), var(--mint));
+  box-shadow: 0 0 12px rgba(127, 231, 210, 0.35);
+}
+.psych-card__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 14px;
+  border: 1px solid rgba(127, 231, 210, 0.16);
+  border-radius: 16px;
+  background: rgba(0, 184, 148, 0.07);
+}
+.psych-card__note .icon {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 1px;
+  color: var(--mint);
+}
+.psych-card__note p {
+  color: #A9B7C2;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Отзывы
+   ========================================================================== */
+.reviews {
+  background:
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(0, 184, 148, 0.09), transparent 70%),
+    linear-gradient(180deg, #F0F3F5 0%, #E7EBEE 100%);
+}
+.reviews__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 4px;
+}
+.reviews__summary p {
+  max-width: 34ch;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+.reviews__summary .link-arrow { margin-top: 2px; }
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #EFB01C;
+}
+.stars .icon {
+  width: 0.92rem;
+  height: 0.92rem;
+}
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  border: 1px solid rgba(26, 31, 36, 0.08);
+  border-radius: 24px;
+  background: #FBFCFD;
+  box-shadow: 0 18px 44px rgba(22, 34, 44, 0.07), inset 0 1px 0 #FFFFFF;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+.review-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 184, 148, 0.25);
+  box-shadow: 0 26px 60px rgba(22, 34, 44, 0.12), inset 0 1px 0 #FFFFFF;
+}
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.review-card__source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid rgba(0, 184, 148, 0.16);
+  border-radius: 999px;
+  background: rgba(0, 184, 148, 0.07);
+  color: #0A6B5A;
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.review-card__source .icon {
+  width: 0.68rem;
+  height: 0.68rem;
+}
+.review-card__text {
+  flex: 1 1 auto;
+  margin-bottom: 20px;
+  color: #35424D;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.65;
+}
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(26, 31, 36, 0.08);
+}
+.review-card__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #131B22, #2F3A44);
+  color: #FFFFFF;
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  box-shadow: inset 0 0 18px rgba(127, 231, 210, 0.14);
+}
+.review-card__author strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.review-card__author small {
+  display: block;
+  margin-top: 2px;
+  color: #7D8995;
+  font-size: 0.64rem;
+  line-height: 1.35;
+}
+.reviews__note {
+  margin-top: 20px;
+  color: #7A8792;
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1180px) {
+  .reviews__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .psych__panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .psych__visual { justify-content: flex-start; }
+  .psych-card { max-width: 520px; }
+}
+@media (max-width: 860px) {
+  .services__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .reviews__grid { grid-template-columns: minmax(0, 1fr); }
+  .psych__panel {
+    padding: 26px 20px;
+    border-radius: 28px;
+  }
+  .psych-card { padding: 20px; }
+}
+@media (max-width: 640px) {
+  .passport-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .passport-metrics,
+  .passport-metrics--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .passport-metrics--three > div:last-child { grid-column: 1 / -1; }
+  .passport-card__meta { grid-template-columns: minmax(0, 1fr); }
+  .psych__actions .btn { width: 100%; }
+}
+
+.btn[disabled] {
+  opacity: 0.68;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
 }

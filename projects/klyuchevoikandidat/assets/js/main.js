@@ -8,6 +8,14 @@
   var root = doc.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Настройки приёма заявок ---------- */
+  var LEAD_CONFIG = {
+    // URL будущего обработчика заявок (бота MAX). Пока пусто — работает заглушка.
+    // Когда бот будет готов, укажите URL, например: 'https://api.klyuchevoikandidat.ru/lead'
+    endpoint: '',
+    timeout: 15000
+  };
+
   /* ---------- Год в подвале ---------- */
   var year = String(new Date().getFullYear());
   Array.prototype.forEach.call(doc.querySelectorAll('[data-current-year]'), function (el) {
@@ -105,7 +113,7 @@
     });
   });
 
-  /* ---------- Форма: валидация и передача заявки в WhatsApp ---------- */
+  /* ---------- Форма: валидация и отправка заявки в MAX через бота ---------- */
   var form = doc.getElementById('lead-form');
   if (!form) return;
 
@@ -115,6 +123,9 @@
   var messageInput = form.querySelector('#message');
   var consentInput = form.querySelector('#consent');
   var statusEl = doc.getElementById('form-status');
+  var submitButton = form.querySelector('button[type="submit"]');
+  var submitLabel = form.querySelector('[data-submit-label]');
+  var modeText = doc.getElementById('form-mode-text');
 
   function fieldWrap(input) {
     return input ? input.closest('.field') : null;
@@ -196,18 +207,81 @@
   clearErrorOnInput(phoneInput, validatePhone);
   clearErrorOnInput(consentInput, validateConsent);
 
-  function buildMessage() {
-    var lines = ['Здравствуйте! Хочу обсудить задачу по подбору персонала.'];
+  var isSending = false;
+
+  function updateFormMode() {
+    if (!modeText) return;
+    modeText.textContent = LEAD_CONFIG.endpoint
+      ? 'Данные не сохраняются в браузере: заявка передаётся в сервис приёма заявок и уходит в MAX.'
+      : 'Тестовый режим: заявка пока не отправляется в MAX — бот ещё не подключён.';
+  }
+  updateFormMode();
+
+  function buildPayload() {
     var name = nameInput ? nameInput.value.trim() : '';
     var phone = phoneInput ? phoneInput.value.trim() : '';
     var company = companyInput ? companyInput.value.trim() : '';
     var task = messageInput ? messageInput.value.trim() : '';
-
-    lines.push('', 'Имя: ' + name, 'Телефон: ' + phone);
+    var lines = ['Новая заявка с сайта', 'Имя: ' + name, 'Телефон: ' + phone];
     if (company) lines.push('Компания: ' + company);
     if (task) lines.push('Задача: ' + task);
-    lines.push('', 'Отправлено с сайта klyuchevoikandidat.ru');
-    return lines.join('\n');
+    lines.push('', 'Страница: ' + window.location.pathname + window.location.hash);
+
+    return {
+      name: name,
+      phone: phone,
+      company: company,
+      message: task,
+      text: lines.join('\n'),
+      source: 'site',
+      page: window.location.pathname + window.location.hash,
+      createdAt: new Date().toISOString()
+    };
+  }
+
+  function sendLead(payload) {
+    if (!LEAD_CONFIG.endpoint) {
+      return new Promise(function (resolve) {
+        window.setTimeout(function () {
+          window.__KK_LEAD_STUB__ = (window.__KK_LEAD_STUB__ || []).concat(payload);
+          if (window.console && console.info) {
+            console.info('MAX-бот ещё не подключён. Заявка (заглушка):', payload);
+          }
+          resolve({ ok: true, stub: true });
+        }, 600);
+      });
+    }
+
+    var controller = window.AbortController ? new window.AbortController() : null;
+    var timer = window.setTimeout(function () {
+      if (controller) controller.abort();
+    }, LEAD_CONFIG.timeout);
+
+    return fetch(LEAD_CONFIG.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      window.clearTimeout(timer);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json().catch(function () { return {}; });
+    }).then(function (data) {
+      if (data && data.ok === false) throw new Error(data.error || 'Ошибка обработки заявки');
+      return data || { ok: true };
+    }).catch(function (error) {
+      window.clearTimeout(timer);
+      throw error;
+    });
+  }
+
+  function setSubmitting(isSubmitting) {
+    if (submitButton) {
+      submitButton.disabled = isSubmitting;
+      submitButton.classList.toggle('is-loading', isSubmitting);
+      submitButton.setAttribute('aria-busy', isSubmitting ? 'true' : 'false');
+    }
+    if (submitLabel) submitLabel.textContent = isSubmitting ? 'Отправляем…' : 'Отправить заявку';
   }
 
   form.addEventListener('submit', function (event) {
@@ -224,17 +298,33 @@
       return;
     }
 
-    var url = 'https://wa.me/79999697427?text=' + encodeURIComponent(buildMessage());
-    setStatus('Открываем WhatsApp — останется нажать «Отправить». Если окно не появилось, разрешите всплывающие окна и попробуйте ещё раз.', false);
+    if (isSending) return;
+    isSending = true;
 
-    var link = doc.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.style.display = 'none';
-    doc.body.appendChild(link);
-    link.click();
-    doc.body.removeChild(link);
+    var payload = buildPayload();
+    setSubmitting(true);
+    setStatus('Отправляем заявку…', false);
+
+    sendLead(payload).then(function (result) {
+      isSending = false;
+      setSubmitting(false);
+      if (result && result.stub) {
+        setStatus('Заявка принята в тестовом режиме. Отправка в MAX через бота пока не подключена.', false);
+      } else {
+        setStatus('Заявка отправлена. Мы свяжемся с вами в ближайшее время.', false);
+      }
+      if (typeof form.reset === 'function') form.reset();
+      Array.prototype.forEach.call(form.querySelectorAll('.is-invalid'), function (el) {
+        el.classList.remove('is-invalid');
+      });
+      Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid="true"]'), function (el) {
+        el.setAttribute('aria-invalid', 'false');
+      });
+    }).catch(function () {
+      isSending = false;
+      setSubmitting(false);
+      setStatus('Не удалось отправить заявку. Попробуйте ещё раз или напишите нам в MAX.', true);
+    });
   });
   /* ---------- Стопка карточек «Кадровый паспорт» ---------- */
   (function () {
