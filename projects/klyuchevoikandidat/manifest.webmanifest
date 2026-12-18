@@ -1,0 +1,17 @@
+{
+  "name": "Ключевой кандидат — рекрутинговое агентство",
+  "short_name": "Ключевой кандидат",
+  "description": "Подбор и оценка персонала под ключ: находим специалистов и руководителей, которые двигают бизнес вперёд.",
+  "lang": "ru",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "categories": ["business", "productivity"],
+  "background_color": "#0C1116",
+  "theme_color": "#0C1116",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/brandmark-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
