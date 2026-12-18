@@ -612,55 +612,272 @@
           </div>
 
           <div class="passport__visual" data-reveal="right">
-            <div class="passport-card" aria-label="Пример кадрового паспорта кандидата">
-              <div class="passport-card__header">
-                <div class="passport-card__brand">
-                  <img src="assets/img/brandmark.webp" width="44" height="44" alt="">
-                  <span>
-                    <strong>Кадровый паспорт</strong>
-                    <small>Ключевой кандидат</small>
-                  </span>
-                </div>
-                <span class="passport-card__sample">Пример</span>
-              </div>
+            <div class="passport-slider" data-passport-slider tabindex="0" role="region" aria-roledescription="карусель" aria-label="Примеры кадровых паспортов. Стрелки влево и вправо листают карточки.">
+              <div class="passport-stack" data-slider-track>
+              <article class="passport-slide" role="group" aria-roledescription="слайд" aria-label="1 из 5">
+                <div class="passport-card">
+                  <div class="passport-card__header">
+                    <div class="passport-card__brand">
+                      <img src="assets/img/brandmark.webp" width="44" height="44" alt="" loading="lazy">
+                      <span>
+                        <strong>Кадровый паспорт</strong>
+                        <small>Ключевой кандидат</small>
+                      </span>
+                    </div>
+                    <span class="passport-card__sample">Пример</span>
+                  </div>
 
-              <div class="passport-card__person">
-                <span class="passport-card__avatar" aria-hidden="true">АК</span>
-                <div class="passport-card__person-info">
-                  <p class="passport-card__name">Алексей К.</p>
-                  <p class="passport-card__role">Руководитель направления B2B</p>
-                </div>
-                <span class="status-chip"><span aria-hidden="true"></span>Соответствует</span>
-              </div>
+                  <div class="passport-card__person">
+                    <span class="passport-card__avatar" aria-hidden="true">АК</span>
+                    <div class="passport-card__person-info">
+                      <p class="passport-card__name">Алексей К.</p>
+                      <p class="passport-card__role">Руководитель направления B2B</p>
+                    </div>
+                    <span class="status-chip"><span aria-hidden="true"></span>Соответствует</span>
+                  </div>
 
-              <dl class="passport-card__rows">
-                <div>
-                  <dt>Опыт</dt>
-                  <dd>7 лет в B2B-продажах, 4 года в управлении</dd>
-                </div>
-                <div>
-                  <dt>Компетенции</dt>
-                  <dd>Переговоры, управление командой, стратегия</dd>
-                </div>
-                <div>
-                  <dt>Мотивация</dt>
-                  <dd>Масштабирование направления</dd>
-                </div>
-                <div>
-                  <dt>Рекомендации</dt>
-                  <dd>Подтверждены</dd>
-                </div>
-              </dl>
+                  <dl class="passport-card__rows">
+                    <div>
+                      <dt>Опыт</dt>
+                      <dd>7 лет в B2B-продажах, 4 года в управлении</dd>
+                    </div>
+                    <div>
+                      <dt>Компетенции</dt>
+                      <dd>Переговоры, управление командой, стратегия</dd>
+                    </div>
+                    <div>
+                      <dt>Мотивация</dt>
+                      <dd>Масштабирование направления</dd>
+                    </div>
+                    <div>
+                      <dt>Рекомендации</dt>
+                      <dd>Подтверждены</dd>
+                    </div>
+                  </dl>
 
-              <div class="passport-card__result">
-                <span class="passport-card__result-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
-                <span>
-                  <small>Экспертное заключение</small>
-                  <strong>Соответствует профилю позиции</strong>
-                </span>
+                  <div class="passport-card__result">
+                    <span class="passport-card__result-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                    <span>
+                      <small>Экспертное заключение</small>
+                      <strong>Соответствует профилю позиции</strong>
+                    </span>
+                  </div>
+                </div>
+              </article>
+              <article class="passport-slide" role="group" aria-roledescription="слайд" aria-label="2 из 5">
+                <div class="passport-card">
+                  <div class="passport-card__header">
+                    <div class="passport-card__brand">
+                      <img src="assets/img/brandmark.webp" width="44" height="44" alt="" loading="lazy">
+                      <span>
+                        <strong>Кадровый паспорт</strong>
+                        <small>Ключевой кандидат</small>
+                      </span>
+                    </div>
+                    <span class="passport-card__sample">Пример</span>
+                  </div>
+
+                  <div class="passport-card__person">
+                    <span class="passport-card__avatar" aria-hidden="true">МЛ</span>
+                    <div class="passport-card__person-info">
+                      <p class="passport-card__name">Марина Л.</p>
+                      <p class="passport-card__role">Главный бухгалтер</p>
+                    </div>
+                    <span class="status-chip"><span aria-hidden="true"></span>Соответствует</span>
+                  </div>
+
+                  <dl class="passport-card__rows">
+                    <div>
+                      <dt>Опыт</dt>
+                      <dd>9 лет в бухгалтерии, 5 лет в должности главного</dd>
+                    </div>
+                    <div>
+                      <dt>Компетенции</dt>
+                      <dd>Налоговый учёт, МСФО, управление отделом</dd>
+                    </div>
+                    <div>
+                      <dt>Мотивация</dt>
+                      <dd>Прозрачные процессы и рост компании</dd>
+                    </div>
+                    <div>
+                      <dt>Рекомендации</dt>
+                      <dd>Подтверждены</dd>
+                    </div>
+                  </dl>
+
+                  <div class="passport-card__result">
+                    <span class="passport-card__result-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                    <span>
+                      <small>Экспертное заключение</small>
+                      <strong>Соответствует профилю позиции</strong>
+                    </span>
+                  </div>
+                </div>
+              </article>
+              <article class="passport-slide" role="group" aria-roledescription="слайд" aria-label="3 из 5">
+                <div class="passport-card">
+                  <div class="passport-card__header">
+                    <div class="passport-card__brand">
+                      <img src="assets/img/brandmark.webp" width="44" height="44" alt="" loading="lazy">
+                      <span>
+                        <strong>Кадровый паспорт</strong>
+                        <small>Ключевой кандидат</small>
+                      </span>
+                    </div>
+                    <span class="passport-card__sample">Пример</span>
+                  </div>
+
+                  <div class="passport-card__person">
+                    <span class="passport-card__avatar" aria-hidden="true">ДС</span>
+                    <div class="passport-card__person-info">
+                      <p class="passport-card__name">Дмитрий С.</p>
+                      <p class="passport-card__role">Менеджер по продажам</p>
+                    </div>
+                    <span class="status-chip status-chip--warn"><span aria-hidden="true"></span>С оговорками</span>
+                  </div>
+
+                  <dl class="passport-card__rows">
+                    <div>
+                      <dt>Опыт</dt>
+                      <dd>4 года в оптовых продажах</dd>
+                    </div>
+                    <div>
+                      <dt>Компетенции</dt>
+                      <dd>Холодные звонки, ведение воронки, CRM</dd>
+                    </div>
+                    <div>
+                      <dt>Мотивация</dt>
+                      <dd>Доход от результата, рост до руководителя</dd>
+                    </div>
+                    <div>
+                      <dt>Рекомендации</dt>
+                      <dd>Подтверждены у двух из трёх работодателей</dd>
+                    </div>
+                  </dl>
+
+                  <div class="passport-card__result passport-card__result--warn">
+                    <span class="passport-card__result-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                    <span>
+                      <small>Экспертное заключение</small>
+                      <strong>Подходит при наставнике на старте</strong>
+                    </span>
+                  </div>
+                </div>
+              </article>
+              <article class="passport-slide" role="group" aria-roledescription="слайд" aria-label="4 из 5">
+                <div class="passport-card">
+                  <div class="passport-card__header">
+                    <div class="passport-card__brand">
+                      <img src="assets/img/brandmark.webp" width="44" height="44" alt="" loading="lazy">
+                      <span>
+                        <strong>Кадровый паспорт</strong>
+                        <small>Ключевой кандидат</small>
+                      </span>
+                    </div>
+                    <span class="passport-card__sample">Пример</span>
+                  </div>
+
+                  <div class="passport-card__person">
+                    <span class="passport-card__avatar" aria-hidden="true">ЕВ</span>
+                    <div class="passport-card__person-info">
+                      <p class="passport-card__name">Елена В.</p>
+                      <p class="passport-card__role">Руководитель отдела маркетинга</p>
+                    </div>
+                    <span class="status-chip"><span aria-hidden="true"></span>Соответствует</span>
+                  </div>
+
+                  <dl class="passport-card__rows">
+                    <div>
+                      <dt>Опыт</dt>
+                      <dd>8 лет в маркетинге, 3 года во главе команды из 6 человек</dd>
+                    </div>
+                    <div>
+                      <dt>Компетенции</dt>
+                      <dd>Стратегия, performance-маркетинг, аналитика</dd>
+                    </div>
+                    <div>
+                      <dt>Мотивация</dt>
+                      <dd>Выстроить маркетинг с нуля</dd>
+                    </div>
+                    <div>
+                      <dt>Рекомендации</dt>
+                      <dd>Подтверждены</dd>
+                    </div>
+                  </dl>
+
+                  <div class="passport-card__result">
+                    <span class="passport-card__result-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                    <span>
+                      <small>Экспертное заключение</small>
+                      <strong>Соответствует профилю позиции</strong>
+                    </span>
+                  </div>
+                </div>
+              </article>
+              <article class="passport-slide" role="group" aria-roledescription="слайд" aria-label="5 из 5">
+                <div class="passport-card">
+                  <div class="passport-card__header">
+                    <div class="passport-card__brand">
+                      <img src="assets/img/brandmark.webp" width="44" height="44" alt="" loading="lazy">
+                      <span>
+                        <strong>Кадровый паспорт</strong>
+                        <small>Ключевой кандидат</small>
+                      </span>
+                    </div>
+                    <span class="passport-card__sample">Пример</span>
+                  </div>
+
+                  <div class="passport-card__person">
+                    <span class="passport-card__avatar" aria-hidden="true">ИП</span>
+                    <div class="passport-card__person-info">
+                      <p class="passport-card__name">Игорь П.</p>
+                      <p class="passport-card__role">Начальник склада</p>
+                    </div>
+                    <span class="status-chip"><span aria-hidden="true"></span>Соответствует</span>
+                  </div>
+
+                  <dl class="passport-card__rows">
+                    <div>
+                      <dt>Опыт</dt>
+                      <dd>10 лет в логистике, 5 лет руководил складом</dd>
+                    </div>
+                    <div>
+                      <dt>Компетенции</dt>
+                      <dd>Складские процессы, WMS, управление персоналом</dd>
+                    </div>
+                    <div>
+                      <dt>Мотивация</dt>
+                      <dd>Стабильность и масштаб</dd>
+                    </div>
+                    <div>
+                      <dt>Рекомендации</dt>
+                      <dd>Подтверждены</dd>
+                    </div>
+                  </dl>
+
+                  <div class="passport-card__result">
+                    <span class="passport-card__result-icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></span>
+                    <span>
+                      <small>Экспертное заключение</small>
+                      <strong>Соответствует профилю позиции</strong>
+                    </span>
+                  </div>
+                </div>
+              </article>
               </div>
+              <div class="passport-slider__controls">
+                <button type="button" class="passport-slider__btn" data-slider-prev aria-label="Предыдущий пример">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </button>
+                <div class="passport-slider__dots"><button type="button" class="passport-slider__dot" data-slide="0" aria-label="Паспорт 1 из 5" aria-current="true"></button><button type="button" class="passport-slider__dot" data-slide="1" aria-label="Паспорт 2 из 5"></button><button type="button" class="passport-slider__dot" data-slide="2" aria-label="Паспорт 3 из 5"></button><button type="button" class="passport-slider__dot" data-slide="3" aria-label="Паспорт 4 из 5"></button><button type="button" class="passport-slider__dot" data-slide="4" aria-label="Паспорт 5 из 5"></button></div>
+                <button type="button" class="passport-slider__btn" data-slider-next aria-label="Следующий пример">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </button>
+              </div>
+              <p class="passport-slider__hint">Смахните карточку, чтобы увидеть следующую</p>
             </div>
           </div>
+
         </div>
       </div>
     </section>

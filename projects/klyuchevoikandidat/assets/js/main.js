@@ -236,4 +236,135 @@
     link.click();
     doc.body.removeChild(link);
   });
+  /* ---------- Стопка карточек «Кадровый паспорт» ---------- */
+  (function () {
+    var slider = doc.querySelector('[data-passport-slider]');
+    if (!slider) return;
+    var stack = slider.querySelector('[data-slider-track]');
+    var cards = Array.prototype.slice.call(stack.querySelectorAll('.passport-slide'));
+    var dots = slider.querySelectorAll('.passport-slider__dot');
+    var prevBtn = slider.querySelector('[data-slider-prev]');
+    var nextBtn = slider.querySelector('[data-slider-next]');
+    var n = cards.length;
+    var current = 0;
+    var busy = false;
+    var OUT_MS = reduceMotion ? 0 : 380;
+
+    function render() {
+      cards.forEach(function (c, i) {
+        var pos = (i - current + n) % n;
+        c.setAttribute('data-pos', pos);
+        c.style.zIndex = n - pos;
+        if (pos === 0) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+      });
+      Array.prototype.forEach.call(dots, function (d, k) {
+        if (k === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+
+    function reflow(el) { void el.offsetWidth; }
+
+    /* верхняя карточка улетает и уходит в конец стопки */
+    function advance(dir, fromX, fromY, fromRot) {
+      if (busy) return;
+      busy = true;
+      var top = cards[current];
+      dir = dir || 1;
+      top.style.transition = 'transform ' + OUT_MS + 'ms cubic-bezier(.4,0,.9,.6), opacity ' + OUT_MS + 'ms ease';
+      reflow(top);
+      top.style.transform = 'translate(' + dir * 125 + '%, -6%) rotate(' + dir * 20 + 'deg)';
+      top.style.opacity = '0';
+      window.setTimeout(function () {
+        top.style.transition = 'none';
+        top.style.transform = '';
+        top.style.opacity = '';
+        current = (current + 1) % n;
+        render();
+        reflow(top);
+        top.style.transition = '';
+        busy = false;
+      }, OUT_MS);
+    }
+
+    /* вернуть предыдущую карточку наверх (стрелка «назад» на компьютере) */
+    function back() {
+      if (busy) return;
+      busy = true;
+      var target = cards[(current - 1 + n) % n];
+      target.style.transition = 'none';
+      target.style.transform = 'translate(-125%, -6%) rotate(-20deg)';
+      target.style.opacity = '0';
+      reflow(target);
+      target.style.transition = '';
+      target.style.transform = '';
+      target.style.opacity = '';
+      current = (current - 1 + n) % n;
+      render();
+      window.setTimeout(function () { busy = false; }, reduceMotion ? 0 : 450);
+    }
+
+    function jump(k) {
+      if (busy || k === current) return;
+      current = k;
+      render();
+    }
+
+    if (nextBtn) nextBtn.addEventListener('click', function () { advance(1); });
+    if (prevBtn) prevBtn.addEventListener('click', back);
+    Array.prototype.forEach.call(dots, function (d, k) {
+      d.addEventListener('click', function () { jump(k); });
+    });
+    slider.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); advance(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+    });
+
+    /* перетаскивание и свайп */
+    var drag = null;
+    function endDrag(e, cancelled) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      stack.classList.remove('is-dragging');
+      if (!d.locked) return;
+      try { stack.releasePointerCapture(d.id); } catch (err) {}
+      var top = cards[current];
+      var dt = Math.max(1, Date.now() - d.t0);
+      var speed = Math.abs(d.dx) / dt;
+      var fling = !cancelled && (Math.abs(d.dx) > 70 || (Math.abs(d.dx) > 28 && speed > 0.5));
+      if (fling) {
+        top.style.transition = '';
+        advance(d.dx > 0 ? 1 : -1);
+      } else {
+        top.style.transition = '';
+        top.style.transform = '';
+      }
+    }
+
+    stack.addEventListener('pointerdown', function (e) {
+      if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (!cards[current].contains(e.target)) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, locked: false, t0: Date.now(), touch: e.pointerType !== 'mouse' };
+    });
+    stack.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x;
+      var dy = e.clientY - drag.y;
+      if (!drag.locked) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+        drag.locked = true;
+        try { stack.setPointerCapture(e.pointerId); } catch (err) {}
+        stack.classList.add('is-dragging');
+        cards[current].style.transition = 'none';
+      }
+      drag.dx = dx;
+      drag.dy = dy;
+      cards[current].style.transform = 'translate(' + dx + 'px,' + dy * 0.18 + 'px) rotate(' + (-2.2 + dx / 16) + 'deg)';
+    });
+    stack.addEventListener('pointerup', function (e) { endDrag(e, false); });
+    stack.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+
+    render();
+  })();
 })();

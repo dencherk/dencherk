@@ -2587,3 +2587,145 @@ h3 {
   .marquee__track { animation: none; transform: none; }
   .mobile-menu[open] { animation: none; }
 }
+
+/* ==========================================================================
+   Кадровый паспорт — стопка карточек
+   ========================================================================== */
+.passport { overflow-x: clip; }
+.passport__visual { flex-direction: column; align-items: center; padding: 8px 0; }
+.passport__visual::before { display: none; }
+.passport-slider {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 494px);
+  outline-offset: 6px;
+  border-radius: 28px;
+}
+.passport-stack {
+  display: grid;
+  padding: 18px 24px 46px;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.passport-stack.is-dragging { cursor: grabbing; }
+.passport-stack img { -webkit-user-drag: none; user-drag: none; pointer-events: none; }
+
+.passport-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  min-width: 0;
+  transform-origin: 50% 85%;
+  transform: translate(0, 40px) rotate(0deg) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.6s var(--ease), opacity 0.45s ease;
+  will-change: transform;
+}
+.passport-slide[data-pos="0"] { transform: rotate(-2.2deg); opacity: 1; pointer-events: auto; }
+.passport-slide[data-pos="1"] { transform: translate(15px, 16px) rotate(3.4deg) scale(0.965); opacity: 1; }
+.passport-slide[data-pos="2"] { transform: translate(-13px, 30px) rotate(-5.6deg) scale(0.93); opacity: 1; }
+
+.passport-slide .passport-card {
+  width: 100%;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 40px rgba(18, 30, 42, 0.16), inset 0 1px 0 #FFFFFF;
+}
+.passport-slide .passport-card { position: relative; }
+/* нижние карточки приглушаются дымкой, а не скрытым текстом — при смене нет «белой вспышки» */
+.passport-slide .passport-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #EEF1F4;
+  opacity: 0.9;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.passport-slide[data-pos="0"] .passport-card::after { opacity: 0; }
+.passport-slide[data-pos="1"] .passport-card::after { opacity: 0.74; }
+.passport-slide .passport-card__rows { flex: 1 1 auto; }
+.passport-card__result--warn .passport-card__result-icon { background: #C0C6CC; color: #1A1F24; }
+
+.status-chip--warn {
+  border-color: rgba(47, 58, 68, 0.22);
+  background: rgba(47, 58, 68, 0.08);
+  color: #2F3A44;
+}
+.status-chip--warn > span { background: #7C8893; }
+
+.passport-slider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.passport-slider__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(26, 31, 36, 0.14);
+  border-radius: 50%;
+  background: #FBFCFD;
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(18, 30, 42, 0.1);
+  transition: background-color 0.2s, color 0.2s;
+}
+.passport-slider__btn .icon { width: 1.05rem; height: 1.05rem; }
+.passport-slider__btn[data-slider-prev] .icon { transform: rotate(180deg); }
+.passport-slider__btn:hover { background: var(--emerald); color: #041A16; }
+.passport-slider__dots { display: flex; align-items: center; gap: 4px; }
+.passport-slider__dot { position: relative; width: 24px; height: 24px; border: 0; background: none; }
+.passport-slider__dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(26, 31, 36, 0.22);
+  transform: translate(-50%, -50%);
+  transition: width 0.25s var(--ease), background-color 0.25s;
+}
+.passport-slider__dot[aria-current="true"]::after { width: 22px; background: var(--emerald); }
+.passport-slider__hint {
+  margin-top: 12px;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Телефон и планшет: листаем свайпом, кнопки не нужны */
+@media (max-width: 720px), (pointer: coarse) {
+  .passport-slider__btn { display: none; }
+  .passport-slider__dots { pointer-events: none; }
+}
+@media (max-width: 640px) {
+  .passport-stack { padding: 14px 16px 40px; }
+  .passport-slide[data-pos="1"] { transform: translate(9px, 14px) rotate(3deg) scale(0.965); }
+  .passport-slide[data-pos="2"] { transform: translate(-8px, 26px) rotate(-5deg) scale(0.93); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .passport-slide, .passport-slide .passport-card::after { transition-duration: 0.01ms; }
+}
+
+/* Текст оформления не выделяется и не показывает текстовый курсор;
+   поля формы, телефон и политика остаются доступными для выделения */
+body { caret-color: transparent; }
+#main:not(.legal) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+#main input,
+#main textarea,
+#main a[href^="tel:"],
+#main .contact__panel a,
+#main .legal { -webkit-user-select: text; user-select: text; caret-color: auto; }
+.passport-card__result--warn {
+  border-color: rgba(47, 58, 68, 0.16);
+  background: rgba(47, 58, 68, 0.07);
+}
